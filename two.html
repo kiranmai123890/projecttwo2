@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiranmai Professional Portfolio</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4efe6;
+    color:#3b3b3b;
+}
+
+/* NAVBAR */
+
+nav{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    z-index:1000;
+    background:rgba(244,239,230,0.95);
+    backdrop-filter:blur(10px);
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#7d7463;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#555;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#a68a64;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:140px 8% 80px;
+    gap:60px;
+    flex-wrap:wrap;
+    background:linear-gradient(to bottom,#f4efe6,#dfd8cc);
+}
+
+.hero-text{
+    flex:1;
+    animation:slideLeft 1s ease;
+}
+
+.hero-text h2{
+    font-size:60px;
+    margin-bottom:15px;
+    line-height:1.2;
+}
+
+.hero-text span{
+    color:#9b8664;
+}
+
+.hero-text p{
+    line-height:1.9;
+    color:#666;
+    margin-bottom:30px;
+    max-width:600px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 35px;
+    background:#9b8664;
+    color:white;
+    text-decoration:none;
+    border-radius:40px;
+    transition:0.4s;
+    font-weight:600;
+}
+
+.btn:hover{
+    background:#7f6c4d;
+    transform:translateY(-4px);
+}
+
+.hero-image{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    animation:slideRight 1s ease;
+}
+
+.hero-image img{
+    width:350px;
+    height:350px;
+    object-fit:cover;
+    border-radius:30px;
+    border:8px solid #ebe4d9;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* SECTION */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:60px;
+    color:#7f6c4d;
+}
+
+/* ABOUT */
+
+.about{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.about-card{
+    background:#ece6dc;
+    padding:35px;
+    border-radius:25px;
+    transition:0.4s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.about-card:hover{
+    transform:translateY(-10px);
+}
+
+.about-card h3{
+    margin-bottom:20px;
+    color:#7d7463;
+}
+
+/* SKILLS */
+
+.skills-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.skill{
+    background:#ece6dc;
+    padding:35px;
+    text-align:center;
+    border-radius:25px;
+    transition:0.4s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.skill:hover{
+    transform:scale(1.05);
+}
+
+.skill i{
+    font-size:45px;
+    color:#9b8664;
+    margin-bottom:15px;
+}
+
+/* PROJECTS */
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.project-card{
+    background:#ece6dc;
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.4s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.project-card:hover{
+    transform:translateY(-12px);
+}
+
+.project-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.project-content{
+    padding:25px;
+}
+
+.project-content h3{
+    margin-bottom:15px;
+    color:#7d7463;
+}
+
+.project-content p{
+    color:#666;
+    line-height:1.7;
+}
+
+/* TEMPLATE SECTION */
+
+.templates{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.template-card{
+    background:#ece6dc;
+    border-radius:25px;
+    overflow:hidden;
+    transition:0.4s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.template-card:hover{
+    transform:translateY(-10px);
+}
+
+.template-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.template-content{
+    padding:25px;
+}
+
+.template-content h3{
+    margin-bottom:12px;
+    color:#7d7463;
+}
+
+.edit-btn{
+    margin-top:20px;
+    padding:12px 22px;
+    border:none;
+    background:#9b8664;
+    color:white;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.edit-btn:hover{
+    background:#7d6a4c;
+}
+
+/* CONTACT */
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    margin:12px 0;
+    color:#666;
+}
+
+.socials{
+    margin-top:30px;
+}
+
+.socials a{
+    width:55px;
+    height:55px;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    background:#ece6dc;
+    margin:10px;
+    font-size:22px;
+    text-decoration:none;
+    color:#9b8664;
+    transition:0.4s;
+}
+
+.socials a:hover{
+    background:#9b8664;
+    color:white;
+    transform:scale(1.1);
+}
+
+/* FOOTER */
+
+footer{
+    background:#d9d1c5;
+    text-align:center;
+    padding:25px;
+    color:#666;
+}
+
+/* ANIMATIONS */
+
+@keyframes slideLeft{
+    from{
+        opacity:0;
+        transform:translateX(-100px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+@keyframes slideRight{
+    from{
+        opacity:0;
+        transform:translateX(100px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero-text h2{
+    font-size:42px;
+}
+
+nav{
+    flex-direction:column;
+    gap:15px;
+}
+
+nav ul{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.hero-image img{
+    width:280px;
+    height:280px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">Kiranmai</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#templates">Templates</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+
+<h2>Hello, I'm <span>Kiranmai</span></h2>
+
+<p>
+Creative Front-End Developer focused on elegant user experiences,
+modern responsive interfaces, and professional web solutions using
+HTML, CSS, JavaScript, React.js, and UI/UX design principles.
+</p>
+
+<a href="#" class="btn">Download Resume</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=900&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="about">
+
+<div class="about-card">
+<h3>Who Am I?</h3>
+<p>
+Passionate Front-End Developer who enjoys creating visually appealing,
+interactive, and responsive websites with clean user experiences.
+</p>
+</div>
+
+<div class="about-card">
+<h3>Education</h3>
+<p>
+BTech in Artificial Intelligence with strong knowledge in web development,
+modern UI design, and programming concepts.
+</p>
+</div>
+
+<div class="about-card">
+<h3>Experience</h3>
+<p>
+Built portfolio websites, blogging platforms, expense trackers,
+landing pages, and responsive web applications.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<h2 class="section-title">Skills</h2>
+
+<div class="skills-container">
+
+<div class="skill">
+<i class="fab fa-html5"></i>
+<h3>HTML5</h3>
+</div>
+
+<div class="skill">
+<i class="fab fa-css3-alt"></i>
+<h3>CSS3</h3>
+</div>
+
+<div class="skill">
+<i class="fab fa-js"></i>
+<h3>JavaScript</h3>
+</div>
+
+<div class="skill">
+<i class="fab fa-react"></i>
+<h3>React.js</h3>
+</div>
+
+<div class="skill">
+<i class="fab fa-python"></i>
+<h3>Python</h3>
+</div>
+
+<div class="skill">
+<i class="fas fa-paint-brush"></i>
+<h3>UI/UX</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<h2 class="section-title">Projects</h2>
+
+<div class="projects">
+
+<div class="project-card">
+
+<img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop">
+
+<div class="project-content">
+<h3>Portfolio Website</h3>
+<p>
+Modern responsive portfolio with animations and smooth UI interactions.
+</p>
+</div>
+
+</div>
+
+<div class="project-card">
+
+<img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1200&auto=format&fit=crop">
+
+<div class="project-content">
+<h3>Expense Tracker</h3>
+<p>
+Interactive expense management application with dashboard and filters.
+</p>
+</div>
+
+</div>
+
+<div class="project-card">
+
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+
+<div class="project-content">
+<h3>Blog Platform</h3>
+<p>
+Blogging website featuring image uploads, editing tools, and templates.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TEMPLATES -->
+
+<section id="templates">
+
+<h2 class="section-title">Portfolio Templates</h2>
+
+<div class="templates">
+
+<div class="template-card">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1000&auto=format&fit=crop">
+<div class="template-content">
+<h3>Minimal Portfolio</h3>
+<p>Clean cream layout for developers and designers.</p>
+<button class="edit-btn" onclick="editTemplate('Minimal Portfolio')">
+Edit Template
+</button>
+</div>
+</div>
+
+<div class="template-card">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1000&auto=format&fit=crop">
+<div class="template-content">
+<h3>Creative UI Portfolio</h3>
+<p>Modern creative layout with elegant animations.</p>
+<button class="edit-btn" onclick="editTemplate('Creative UI Portfolio')">
+Edit Template
+</button>
+</div>
+</div>
+
+<div class="template-card">
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000&auto=format&fit=crop">
+<div class="template-content">
+<h3>Professional Resume</h3>
+<p>Corporate style portfolio for job applications.</p>
+<button class="edit-btn" onclick="editTemplate('Professional Resume')">
+Edit Template
+</button>
+</div>
+</div>
+
+<div class="template-card">
+<img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1000&auto=format&fit=crop">
+<div class="template-content">
+<h3>Modern Developer</h3>
+<p>Elegant portfolio with project showcase sections.</p>
+<button class="edit-btn" onclick="editTemplate('Modern Developer')">
+Edit Template
+</button>
+</div>
+</div>
+
+<div class="template-card">
+<img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1000&auto=format&fit=crop">
+<div class="template-content">
+<h3>Animated Portfolio</h3>
+<p>Interactive animations with premium UI design.</p>
+<button class="edit-btn" onclick="editTemplate('Animated Portfolio')">
+Edit Template
+</button>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<h2 class="section-title">Contact Me</h2>
+
+<p>Email : kiranmai@example.com</p>
+<p>Phone : +91 9876543210</p>
+
+<div class="socials">
+
+<a href="#"><i class="fab fa-github"></i></a>
+
+<a href="#"><i class="fab fa-linkedin"></i></a>
+
+<a href="#"><i class="fab fa-instagram"></i></a>
+
+<a href="#"><i class="fab fa-twitter"></i></a>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Kiranmai Portfolio | Designed Professionally
+
+</footer>
+
+<script>
+
+function editTemplate(templateName){
+
+let userName = prompt("Enter Your Name");
+let userRole = prompt("Enter Your Profession");
+let userSkill = prompt("Enter Your Main Skill");
+
+alert(
+"Template Selected: " + templateName +
+"\nName: " + userName +
+"\nProfession: " + userRole +
+"\nSkill: " + userSkill
+);
+
+}
+
+</script>
+
+</body>
+</html>
